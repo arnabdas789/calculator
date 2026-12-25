@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculator</title>
+<style>body{background:#111827;text-align:center;font-family:sans-serif}input{width:260px;font-size:32px;padding:10px;text-align:right}button{width:64px;height:64px;font-size:24px;margin:3px;background:#1f2937;color:#fff;border:0;border-radius:10px}.eq{background:#22c55e}</style></head>
+<body><h1 style="color:#fff">Calculator</h1>
+<input id="d" readonly><br>
+<script>
+let d=document.getElementById('d');
+'789/456*123-0.=+C'.split('').forEach(k=>{
+let b=document.createElement('button');b.textContent=k;
+if(k=='=')b.className='eq';
+b.onclick=()=>{if(k=='C')d.value='';else if(k=='='){try{d.value=eval(d.value)}catch(e){d.value='Error'}}else d.value+=k};
+document.body.appendChild(b);
+if('/*-+'.includes(k))document.body.appendChild(document.createElement('br'));
+});
+</script></body></html>
